@@ -1,0 +1,184 @@
+---
+features_to_uninstall:
+  - windows-defender
+  - XPS-Viewer
+
+features_to_install:
+  - SNMP-Service
+  - Telnet-Client
+
+features_to_work_on:
+  - windows_defender:
+    name: windows-defender
+    state: absent
+  - XPS_Viewer:
+    name: XPS-Viewer
+    state: absent
+  - SNMP_Service:
+    name: SNMP-Service
+    state: present
+  - Telnet_Client:
+    name: Telnet-Client
+    state: present
+    
+tanium_talbot_settings:
+  - NIE
+  - AIGValidus
+  - AIGValidusTalbot
+
+registry_settings:
+  - win_edge_update_via_Shavlik:
+    path: HKLM:\Software\Policies\Microsoft\EdgeUpdate
+    name: InstallDefault
+    data: 00000001
+    type: dWord
+  - win_trust_setting:
+    path: HKLM:\Software\Microsoft\Cryptography\Wintrust\Config
+    name: EnableCertPaddingCheck
+    data: 1
+    type: string
+  - win_trust_setting_64bit:
+    path: HKLM:\Software\Wow6432Node\Microsoft\Cryptography\Wintrust\Config
+    name: EnableCertPaddingCheck
+    data: 1
+    type: string
+  - rdp_disconnect_enable:
+    path: HKLM:\Software\Policies\Microsoft\Windows NT\Terminal Services
+    name: fResetBroken
+    data: 1
+    type: dword
+  - rdp_disconnecttime:
+    path: HKLM:\Software\Policies\Microsoft\Windows NT\Terminal Services
+    name: MaxDisconnectionTime
+    data: 0xf731400
+    type: dword
+  - enable_rdp:
+    path: HKLM:\System\CurrentControlSet\Control\Terminal Server
+    name: fDenyTSConnections
+    data: 0
+    type: dword
+  - Null_session_restrict_anonymous:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\Lsa
+    name: restrictanonymous
+    data: 00000001
+    type: dWord
+  - LANMANServer_restrict_nullsession:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters
+    name: restrictnullsessaccess
+    data: 00000001
+    type: dWord
+  - TLS_1_0_client_settings:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.0\Client
+    name: DisabledByDefault
+    data: 00000001
+    type: dword
+  - TLS_1_0_client_settings:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.0\Client
+    name: Enabled
+    data: 00000000
+    type: dword
+  - TLS_1_0_server_settings:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.0\Server
+    name: DisabledByDefault
+    data: 00000001
+    type: dword
+  - TLS_1_0_server_settings:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.0\Server
+    name: Enabled
+    data: 00000000
+    type: dword
+  - TLS_1_1_client_settings:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.1\Client
+    name: DisabledByDefault
+    data: 00000001
+    type: dword
+  - TLS_1_1_client_settings:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.1\Client
+    name: Enabled
+    data: 00000000
+    type: dword
+  - TLS_1_1_server_settings:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.1\Server
+    name: DisabledByDefault
+    data: 00000001
+    type: dword
+  - TLS_1_1_server_settings:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.1\Server
+    name: Enabled
+    data: 00000000
+    type: dword
+  - TLS_1_2_client_settings:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.2\Client
+    name: DisabledByDefault
+    data: 00000000
+    type: dword
+  - TLS_1_2_client_settings:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.2\Client
+    name: Enabled
+    data: 00000001
+    type: dword
+  - TLS_1_2_server_settings:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.2\Server
+    name: DisabledByDefault
+    data: 00000000
+    type: dword
+  - TLS_1_2_server_settings:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.2\Server
+    name: Enabled
+    data: 00000001
+    type: dword
+  - TLS_3_server_settings:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 3.0\Server
+    name: DisabledByDefault
+    data: 00000001
+    type: dword
+  - TLS_3_server_settings:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 3.0\Server
+    name: Enabled
+    data: 00000000
+    type: dword
+  - TLS_3_client_settings:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 3.0\Client
+    name: DisabledByDefault
+    data: 00000001
+    type: dword
+  - TLS_3_client_settings:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 3.0\Client
+    name: Enabled
+    data: 00000000
+    type: dword
+  - SNMP_Manager_1:
+    path: HKLM:\SYSTEM\CurrentControlSet\services\SNMP\Parameters\PermittedManagers
+    name: 1
+    data: 10.21.10.34
+    type: string
+  - SNMP_Manager_2:
+    path: HKLM:\SYSTEM\CurrentControlSet\services\SNMP\Parameters\PermittedManagers
+    name: 2
+    data: 10.200.21.33
+    type: string
+  - SNMP_Community_String:
+    path: HKLM:\SYSTEM\CurrentControlSet\services\SNMP\Parameters\ValidCommunities
+    name: R3AD77%4
+    data: 4
+    type: dword
+  - IE_ESC_Policy_AdminUsers:
+    path: HKLM:\SOFTWARE\Microsoft\Active Setup\Installed Components\{A509B1A7-37EF-4b3f-8CFC-4F3A74704073}
+    name: IsInstalled
+    data: 0
+    type: dword
+  - IE_ESC_Policy_StdUsers:
+    path: HKLM:\SOFTWARE\Microsoft\Active Setup\Installed Components\{A509B1A8-37EF-4b3f-8CFC-4F3A74704073}
+    name: IsInstalled
+    data: 0
+    type: dword
+  - spectre_meltdown_FeatureSettingsOverride:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management
+    name: FeatureSettingsOverride
+    data: 8264
+    type: dword
+  - spectre_meltdown_FeatureSettingsOverrideMask:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management
+    name: FeatureSettingsOverrideMask
+    data: 3
+    type: dword

@@ -1,0 +1,54 @@
+---
+- hosts: all
+  gather_facts: false
+  
+  tasks:
+  - name: Stop WLMS Service to stop rebooting windows every hour
+    ansible.windows.win_command: powershell.exe -
+    args:
+      stdin: | 
+        c:\pstools\psexec.exe -i -s cmd.exe /c "sc config WLMS start=disabled"
+        winrm quickconfig -quiet -force
+  
+  - name: Defrag Task check for virtual machines
+    ansible.windows.win_powershell:
+      script: | 
+        $biossettings = gwmi -Class Win32_BIOS
+        $enable_defrag = $true
+          if (($biossettings.SerialNumber -match "VMWare") -or ($biossettings.SoftwareElementID -match "Hyper-V")){
+          # its a virtual machine and we want to stop defrag
+          $enable_defrag = $false
+        }
+        #$enable_defrag
+        $schedule = new-object -com("Schedule.Service")
+        $schedule.connect($env:computername)
+        
+        switch ($schedule.getfolder("\Microsoft\Windows\Defrag").gettask('ScheduledDefrag').Enabled)
+        {
+          $false {if ($enable_defrag){$schedule.getfolder("\Microsoft\Windows\Defrag").gettask('ScheduledDefrag').Enabled = $true}else{$ansible.Changed = $false}}
+          $true  {if ($enable_defrag){$ansible.Changed = $false}else{$schedule.getfolder("\Microsoft\Windows\Defrag").gettask('ScheduledDefrag').Enabled = $false}}
+        }
+
+    register:  defrag_answer
+  
+  - name: Windows Features Additions and Removals
+    ansible.windows.win_feature:
+      name: "{{ item.name }}"
+      state: "{{ item.state }}"
+    when: "item in features_to_work_on"
+    loop: "{{ features_to_work_on }}"
+
+  - name: Registry Settings loop
+    ansible.windows.win_regedit:
+      path: "{{ item.path }}"
+      name: "{{ item.name }}"
+      data: "{{ item.data }}"
+      type: "{{ item.type }}"
+    when: "item in registry_settings"
+    loop: "{{ registry_settings }}"
+
+  #- name: copy BGInfo folder from UNC path
+  #  win_copy:
+  #    src: \\{{ ansible_domain }}\sysvol\{{ ansible_domain }}\configuration\PSTools
+  #    dest: '%SystemDrive%'
+  #     remote_src: True

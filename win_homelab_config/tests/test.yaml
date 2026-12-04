@@ -1,0 +1,6 @@
+---
+- hosts: all
+  gather_facts: true
+  roles:
+    - win_homelab_config
+    # - sec_tooling_role

@@ -1,10 +1,4 @@
 ---
 - hosts: all
-  gather_facts: false
-  
-  tasks:
-  - name: Stop WLMS Service to stop rebooting windows every hour
-    ansible.wansible.windows.win_command: powershell.exe -
-    args:
-      stdin: | 
-        c:\pstools\psexec.exe -i -s cmd.exe /c "sc config WLMS start=disabled"
+  roles:
+    - win_homelab_config
